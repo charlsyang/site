@@ -1,0 +1,29 @@
+---
+title: 'The Gulf of Vibes'
+date: '2026-12-28'
+tags: []
+excerpt: ''
+isPublished: true
+---
+
+Recently when my engineer asked me to take a look at the new sidebar he implemented, I shared my vibe-coded prototype and said you could probably just ask the agent what is not matching UX spec. 
+
+Later he sent me a PR that made the footer sticky in the sidebar and when I looked at the code, I found the agent applied a sticky position to the footer while still adding a z-index for no good reason. It also drew the scroll fade as a pseudo element on top and triggered it with a scroll-state container query <SideNote>[Only available in chromium browsers](https://caniuse.com/?search=scroll-state) at the time of writing</SideNote>. Anyway, the whole thing was more complicated than it needed to be. 
+
+It turned out my prototype did exactly the same thing and the agent, merely following instructions, copied it faithfully. I then spun up an alternative implementation that made only the list scrollable with mask-image and scroll-driven animation (progressively enhanced, of course) for the scroll fade and shared it in comments.
+
+I realized when I am vibe coding in “design mode”, all I really care about is iteration speed and whether it looks and behaves correctly. Because of this my prompts are extremely cursory, plus the fact that agents start with an assumption of building a “prototype”, the resulting implementation could be far from production ready (hacky, no tests, not accessible, not performant, missing edge cases etc etc). I did not think through (or the agents were not pushed to figure out) what’s the best way to achieve a visual effect or all the possible cases that it could break. So when I share a prototype as reference what I really mean is “copy how it looks and behaves but don’t look too closely at the code”. 
+
+The general point from this is vibe-coded prototypes are a poor representation of both design and implementation intent. They contain many implicit, peripheral decisions that I barely made and implementation details that I deferred at the time of designing. Even for intentional decisions, different states and edge cases are hidden until someone triggers them or gets to them through a million config toggles.  
+
+There’s something insidious about the fidelity of vibe-coded prototypes. It’s tempting to look at them and think that they are complete. Ultimately they *are* code, shouldn’t it be MUCH easier for engineers to copy them exactly? Surprisingly, not always. Given what a mixed bag of intentions a prototype is, it might be more work for engineers to parse out what’s usable from a thousand-line monstrosity than to rebuild it from scratch. I thought I was doing engineers a favor, but what I did was put the onus on them to figure out what to make of my spaghetti code. As such it’s ill-advised to call vibe-coded prototypes “spec” where the undertone is “please build the thing following this *exactly*”—at least they are not ideal as the sole reference for implementation. 
+
+Despite our newfound power to conjure up a realistic prototype, [the gulf between design and engineering](https://designsystems.international/ideas/the-gulf-between-design-and-engineering) has not gone away. We are closer than we’ve ever been, but there’s still a translation step. On a more fundamental level though, I wonder if the gulf is inevitable due to the difference in mindset between design and implementation. When I am designing, I want to be unencumbered by reality, move at the speed of my thought, and explore ideas for the best possible experience. When I am implementing, I am more methodical. I want to consider every constraint, cover all the edge cases, and make sure the solution is reliable, performant, and accessible. The values I prioritize are different, and these values will be reflected through how I engage with agents and therefore how agents shape the output. Even though both are built with the same material, the texture of the material varies.
+
+If the gulf is here to stay, what we can do is try to bridge vibe-coded prototypes to production as much as possible, while recognizing them as what they are—high-resolution simulations of the end product, but simulations nonetheless.
+
+Currently, prototypes benefit designers more than engineers. They help reveal latent design decisions that were previously only found later during development and therefore skipped or filled by engineers’ best guesses. But I really want to figure out how to leverage these prototypes to help engineers too. If designers are already building prototypes in the production codebase and have spent the time making them right, it seems like a wasted opportunity to throw them away. For example, there could be a skill that takes a huge prototype PR and teases out the more presentational part into a smaller one, cleans it up, and makes it more robust for engineers to build upon.
+
+On the other hand, we could also think about how to make the design decisions in vibe-coded prototypes more legible. Fortunately we don’t have to redline by hand any more: flow diagrams, visual annotations, and interactive state machines are all rich artifacts that agents can generate from our prototypes to help with the translation. The key is to extract the decisions scattered through hundreds of prompts into something structured and visible. 
+
+So really we need both: invest in tools that help translate the prototype code into something reusable, and complement it with other rich specs that better capture the design intent. More importantly, as there’s a lack of cultural consensus on what a prototype promises, it’s up to us to communicate what it’s for (note to self: maybe don’t call it a spec).
