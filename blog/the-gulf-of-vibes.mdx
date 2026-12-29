@@ -2,7 +2,7 @@
 title: 'The Gulf of Vibes'
 date: '2026-12-28'
 tags: []
-excerpt: ''
+excerpt: 'Vibe-coded prototypes suffer from an illegibility of intention. The gulf between design and engineering remains.'
 isPublished: true
 ---
 
@@ -10,7 +10,7 @@ Recently when my engineer asked me to take a look at the new sidebar he implemen
 
 Later he sent me a PR that made the footer sticky in the sidebar and when I looked at the code, I found the agent applied a sticky position to the footer while still adding a z-index for no good reason. It also drew the scroll fade as a pseudo element on top and triggered it with a scroll-state container query <SideNote>[Only available in chromium browsers](https://caniuse.com/?search=scroll-state) at the time of writing</SideNote>. Anyway, the whole thing was more complicated than it needed to be. 
 
-It turned out my prototype did exactly the same thing and the agent, merely following instructions, copied it faithfully. I then spun up an alternative implementation that made only the list scrollable with mask-image and scroll-driven animation (progressively enhanced, of course) for the scroll fade and shared it in comments.
+It turned out my prototype did exactly the same thing and the agent, merely following instructions, copied it faithfully. I then spun up an alternative implementation that made only the list scrollable with masking and scroll-driven animation (progressively enhanced, of course) for the scroll fade <SideNote>See [Jhey’s scroll masking demo](https://codepen.io/jh3y/pen/zYQxKjx).</SideNote> and shared it in comments.
 
 I realized when I am vibe coding in “design mode”, all I really care about is iteration speed and whether it looks and behaves correctly. Because of this my prompts are extremely cursory, plus the fact that agents start with an assumption of building a “prototype”, the resulting implementation could be far from production ready (hacky, no tests, not accessible, not performant, missing edge cases etc etc). I did not think through (or the agents were not pushed to figure out) what’s the best way to achieve a visual effect or all the possible cases that it could break. So when I share a prototype as reference what I really mean is “copy how it looks and behaves but don’t look too closely at the code”. 
 
